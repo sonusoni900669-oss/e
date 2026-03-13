@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Premium Emerald Event</title>
+<style>
+:root {
+    --premium-gold: #ffd700;
+    --emerald-green: #00ff88;
+    --rules-bottom-offset: 20px; 
+    --crown-offset: -12px; 
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; margin: 0; padding: 0; background: #000; overflow-x: hidden; }
+body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: white; }
+
+.wrapper { width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; background: #000; position: relative; }
+
+/* 🎵 MUSIC ICON */
+.music-btn { position: absolute; top: 20px; right: 20px; z-index: 1000; cursor: pointer; background: rgba(255, 255, 255, 0.2); padding: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; box-shadow: 0 0 10px rgba(255,255,255,0.3); }
+.music-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+/* 🚀 ANIMATIONS */
+@keyframes float { 0%, 100% { transform: translate(-50%, 0px); } 50% { transform: translate(-50%, -10px); } }
+
+/* 🎁 REALISTIC GIFT REVEAL FROM RULES BOX */
+@keyframes giftReveal {
+    0% { transform: translate(-50%, 40%); opacity: 0; scale: 0.5; }
+    100% { transform: translate(-50%, 0%); opacity: 1; scale: 1; }
+}
+
+@keyframes livingVideo {
+    0%, 100% { filter: brightness(1) saturate(1) contrast(1); }
+    50% { filter: brightness(1.1) saturate(1.1) contrast(1.05); }
+}
+
+@keyframes sparkleMove {
+    from { background-position: 0 0; }
+    to { background-position: 100% 100%; }
+}
+
+.event-content { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+/* BANNER SECTION */
+.banner-section { 
+    width: 100%; 
+    position: relative; 
+    display: flex; 
+    justify-content: center; 
+    overflow: hidden; 
+}
+
+.banner-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(circle, var(--premium-gold) 0.8px, transparent 1.5px);
+    background-size: 60px 60px;
+    opacity: 0.25;
+    z-index: 2;
+    animation: sparkleMove 15s linear infinite;
+    pointer-events: none;
+}
+
+.bg-banner { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+    object-fit: contain; 
+    z-index: 1;
+    animation: livingVideo 4s infinite ease-in-out;
+}
+
+/* 🎁 Gift setup - positioning it "behind" the rules area start point */
+.gift-center-img { 
+    position: absolute; 
+    top: 39%; 
+    left: 52%; 
+    width: 51%; 
+    z-index: 5; 
+    animation: giftReveal 2s ease-out forwards, float 3s 2s ease-in-out infinite; 
+}
+
+/* RULES SECTION */
+.premium-rules { 
+    position: absolute; 
+    bottom: var(--rules-bottom-offset); 
+    width: 90%; 
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center; 
+    z-index: 10; /* Gift ke upar rahega taaki gift "andar" se nikalta dikhe */
+}
+.rules-header { font-size: 18px; font-weight: 900; color: var(--premium-gold); text-transform: uppercase; margin-bottom: 5px; display: block; }
+.rules-body { font-size: 11px; background: rgba(0, 0, 0, 0.8); padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 215, 0, 0.3); line-height: 1.6; box-shadow: 0 -10px 20px rgba(0,0,0,0.5); }
+
+.bottom-container { width: 100%; background-image: url('bottom.png'); background-size: 100% 100%; display: flex; flex-direction: column; align-items: center; padding-bottom: 120px; margin-top: -5px; }
+
+.timer-box { display: flex; gap: 12px; margin-top: 20px; }
+.time-num { font-size: 26px; font-weight: 900; color: var(--premium-gold); display: block; }
+
+/* PODIUM SECTION */
+.podium-section { width: 100%; height: 180px; display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding: 0 10px; margin-top: 40px; }
+.podium-base { background: linear-gradient(180deg, #0a4d21 0%, #001a0a 100%); border: 1px solid rgba(0,255,136,0.3); border-radius: 8px 8px 0 0; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: 900; color: var(--premium-gold); position: relative; }
+
+.p-rank1 { width: 32%; height: 90px; order: 2; }
+.p-rank2 { width: 28%; height: 70px; order: 1; }
+.p-rank3 { width: 28%; height: 55px; order: 3; }
+
+.profile-wrapper { position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%); width: 65px; height: 80px; animation: float 3s ease-in-out infinite; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.crown-img { width: 40px; margin-bottom: var(--crown-offset); z-index: 11; position: relative; }
+.avatar-img { width: 55px; height: 55px; border-radius: 50%; border: 2px solid var(--premium-gold); object-fit: cover; z-index: 10; }
+
+.podium-gift { font-size: 12px; margin-top: 5px; color: #fff; }
+
+/* LIST SECTION */
+.list-container { width: 100%; padding: 20px 15px; }
+.rank-item { display: flex; align-items: center; padding: 12px; margin-bottom: 10px; border-radius: 12px; cursor: pointer; }
+.rank-item.gold-box { border: 1px solid var(--premium-gold); background: rgba(255, 215, 0, 0.1); }
+.rank-item.emerald-box { border: 1px solid var(--emerald-green); background: rgba(0, 255, 136, 0.1); }
+
+.rank-n { width: 30px; font-weight: bold; }
+.list-avatar { width: 45px; height: 45px; border-radius: 50%; border: 1px solid #fff; margin: 0 12px; }
+.user-name { flex-grow: 1; font-size: 14px; font-weight: 600; }
+.gift-val { color: var(--emerald-green); font-weight: bold; }
+
+.join-btn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 85%; max-width: 320px; padding: 15px; background: linear-gradient(45deg, #00ff88, #009955); border-radius: 50px; color: black; font-weight: 800; text-align: center; text-decoration: none; z-index: 1000; box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4); }
+</style>
+</head>
+<body onclick="handleFirstClick()" onscroll="handleFirstClick()" ontouchstart="handleFirstClick()">
+
+<audio id="chillMusic" loop src="chill.mp3"></audio>
+
+<div class="wrapper">
+    <div class="music-btn" onclick="toggleMusic()">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+
+    <div class="event-content">
+        <div class="banner-section">
+            <video autoplay muted loop playsinline class="bg-banner">
+                <source src="angel.mp4" type="video/mp4">
+            </video>
+            
+            <img src="gift.png" class="gift-center-img">
+            
+            <div class="premium-rules">
+                <span class="rules-header">.G𝚊𝚖𝚎 Ru𝚕𝚎𝚜.</span>
+                <div class="rules-body">
+                    <div>✨ 𝚃𝚘𝚙 𝟷 — 𝟹% 𝙲𝚑𝚊𝚛𝚖𝚜 𝚘𝚏 𝚝𝚘𝚝𝚊𝚕 𝙰𝚗𝚐𝚎𝚕 𝙶𝚒𝚏𝚝.</div>
+                    <div>✨ 𝚃𝚘𝚙 𝟸 — 𝟸% 𝙲𝚑𝚊𝚛𝚖𝚜 𝚘𝚏 𝚝𝚘𝚝𝚊𝚕 𝙰𝚗𝚐𝚎𝚕 𝙶𝚒𝚏𝚝.</div>
+                    <div>✨ 𝚃𝚘𝚙 𝟹 — 𝟷% 𝙲𝚑𝚊𝚛𝚖𝚜 𝚘𝚏 𝚝𝚘𝚝𝚊𝚕 𝙰𝚗𝚐𝚎𝚕 𝙶𝚒𝚏𝚝.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-container">
+            <div class="timer-box">
+                <div class="time-unit"><span class="time-num" id="days">00</span><span>Days</span></div>
+                <div class="time-unit"><span class="time-num" id="hours">00</span><span>Hrs</span></div>
+                <div class="time-unit"><span class="time-num" id="mins">00</span><span>Min</span></div>
+                <div class="time-unit"><span class="time-num" id="secs">00</span><span>Sec</span></div>
+            </div>
+
+            <div class="podium-section" id="podium-area"></div>
+            <div class="list-container" id="rank-list-items"></div>
+        </div>
+    </div>
+</div>
+
+<a href="diamond_shop.html" class="join-btn">🚀 JOIN & PURCHASE DIAMONDS</a>
+
+<script>
+    // 🎧 Auto Music Trigger
+    let musicStarted = false;
+    function handleFirstClick() {
+        if (!musicStarted) {
+            const music = document.getElementById('chillMusic');
+            music.play().then(() => {
+                musicStarted = true;
+            }).catch(e => console.log("Waiting for user interaction..."));
+        }
+    }
+
+    const rawUsers = [
+        { id: 101, name: "Alpha_King", gifts: 4500, img: "https://i.pravatar.cc/100?u=1" },
+        { id: 102, name: "Queen_Rose", gifts: 3800, img: "https://i.pravatar.cc/100?u=2" },
+        { id: 103, name: "Zenix_Pro", gifts: 5200, img: "https://i.pravatar.cc/100?u=3" },
+        { id: 104, name: "Shadow_X", gifts: 2100, img: "https://i.pravatar.cc/100?u=4" },
+        { id: 105, name: "Nova_Star", gifts: 1800, img: "https://i.pravatar.cc/100?u=5" },
+        { id: 106, name: "Mystic_Soul", gifts: 2500, img: "https://i.pravatar.cc/100?u=6" },
+        { id: 107, name: "Gamer_Boy", gifts: 900, img: "https://i.pravatar.cc/100?u=7" },
+        { id: 108, name: "Titan_Force", gifts: 3100, img: "https://i.pravatar.cc/100?u=8" },
+        { id: 109, name: "Ruby_Gem", gifts: 1200, img: "https://i.pravatar.cc/100?u=9" },
+        { id: 110, name: "Legend_01", gifts: 400, img: "https://i.pravatar.cc/100?u=10" }
+    ];
+
+    const users = rawUsers.sort((a, b) => b.gifts - a.gifts);
+
+    function goToProfile(userId) { window.location.href = `user_profile.html?id=${userId}`; }
+
+    function render() {
+        const podiumArea = document.getElementById('podium-area');
+        podiumArea.innerHTML = `
+            <div class="podium-base p-rank2" onclick="goToProfile(${users[1].id})">
+                <div class="profile-wrapper">
+                    <img src="c1.png" class="crown-img">
+                    <img class="avatar-img" src="${users[1].img}">
+                </div>
+                2nd <span class="podium-gift">${users[1].gifts}</span>
+            </div>
+            <div class="podium-base p-rank1" onclick="goToProfile(${users[0].id})">
+                <div class="profile-wrapper">
+                    <img src="c.png" class="crown-img">
+                    <img class="avatar-img" src="${users[0].img}">
+                </div>
+                1st <span class="podium-gift">${users[0].gifts}</span>
+            </div>
+            <div class="podium-base p-rank3" onclick="goToProfile(${users[2].id})">
+                <div class="profile-wrapper">
+                    <img src="c2.png" class="crown-img">
+                    <img class="avatar-img" src="${users[2].img}">
+                </div>
+                3rd <span class="podium-gift">${users[2].gifts}</span>
+            </div>
+        `;
+
+        const listItems = document.getElementById('rank-list-items');
+        listItems.innerHTML = users.slice(3, 10).map((user, i) => {
+            const boxClass = (i % 2 === 0) ? 'gold-box' : 'emerald-box';
+            return `
+                <div class="rank-item ${boxClass}" onclick="goToProfile(${user.id})">
+                    <div class="rank-n">${i + 4}</div>
+                    <img class="list-avatar" src="${user.img}">
+                    <div class="user-name">${user.name}</div>
+                    <div class="gift-val">${user.gifts}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function startTimer() {
+        const eventEnd = new Date();
+        eventEnd.setDate(eventEnd.getDate() + 7);
+        eventEnd.setHours(21, 30, 0);
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = eventEnd - now;
+            if (diff <= 0) return;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2,'0');
+            document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2,'0');
+            document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2,'0');
+            document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2,'0');
+        }, 1000);
+    }
+
+    function toggleMusic() {
+        const music = document.getElementById('chillMusic');
+        if (music.paused) {
+            music.play();
+            musicStarted = true;
+        } else {
+            music.pause();
+        }
+    }
+
+    render();
+    startTimer();
+</script>
+</body>
+</html>
